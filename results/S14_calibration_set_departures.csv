@@ -1,0 +1,8 @@
+quantity,value
+calibration_set_landmarks,1176
+calibration_set_patients,260
+departed_landmarks_in_set,278
+departed_patients_in_set,69
+landmarks_with_known_3y_status_as_analyzed,1059
+landmarks_censored_before_3y_as_analyzed,117
+of_which_from_departed_patients,117

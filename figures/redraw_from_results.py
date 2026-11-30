@@ -38,8 +38,8 @@ def fig2():
     """設限敏感度:A 絕對 C 隨假設死亡比例;B ΔC 三情境的配對區間。"""
     fid = 'Figure 2'
     ORDER = ['primary','fraction_0.25','fraction_0.50','matched_rate','fraction_0.75','worst']
-    f, (a, b) = plt.subplots(1, 2, figsize=(W, W*0.42), gridspec_kw=dict(wspace=.38, width_ratios=[1.15, 1]))
-    f.subplots_adjust(left=.09, right=.985, bottom=.20, top=.90, wspace=.38)
+    f, (a, b) = plt.subplots(1, 2, figsize=(W, W*0.52), gridspec_kw=dict(wspace=.38, width_ratios=[1.15, 1]))
+    f.subplots_adjust(left=.09, right=.985, bottom=.31, top=.92, wspace=.38)
     g = S1.set_index('scenario').loc[ORDER]
     xs = np.array([0, .25, .50, float(S4[S4.scenario=='matched_rate'].iloc[0].label.split('%')[0])/100, .75, 1.0])
     for m in MODELS:
@@ -66,9 +66,9 @@ def fig2():
     b.spines['left'].set_visible(False); b.tick_params(axis='y', length=0)
     b.grid(axis='x', color=LGREY, lw=.4, zorder=0); b.set_axisbelow(True)
     b.legend(handles=[Line2D([],[],marker='o',ls='',mfc='white',mec=BLACK,mew=.7,ms=4.4,label='as analyzed'),
-                      Line2D([],[],marker='o',ls='',mfc=GREY,mec=BLACK,mew=.7,ms=4.4,label='departures die at the rate of stayers'),
-                      Line2D([],[],marker='o',ls='',mfc=BLACK,mec=BLACK,ms=4.4,label='all departures = deaths')],
-             loc='lower left', bbox_to_anchor=(-.02,-.04), handletextpad=.4, labelspacing=.28)
+                      Line2D([],[],marker='o',ls='',mfc=GREY,mec=BLACK,mew=.7,ms=4.4,label='departures assumed dead at the stayer rate'),
+                      Line2D([],[],marker='o',ls='',mfc=BLACK,mec=BLACK,ms=4.4,label='all departures assumed dead')],
+             loc='upper center', bbox_to_anchor=(.5,-.19), ncol=1, handletextpad=.4, labelspacing=.25)
     b.text(-.42, 1.04, 'B', transform=b.transAxes, fontsize=9, fontweight='bold')
     if S1.best_model.nunique() != 1: qa(fid, 'best model changes across scenarios')
     for m in ('random_survival_forest','gradient_boosted_survival'):
@@ -81,8 +81,8 @@ def fig3():
     """校準:A 分箱曲線;B O:E 隨假設比例,含 bootstrap 區間與跨越點。"""
     fid = 'Figure 3'
     SC = [('primary', 'white', 'as analyzed (departures censored)'),
-          ('matched_rate', GREY, 'departures die at the rate of stayers'),
-          ('worst', BLACK, 'all departures assumed deaths')]
+          ('matched_rate', GREY, 'assumed dead at the stayer rate'),
+          ('worst', BLACK, 'all departures assumed dead')]
     f, (a, b) = plt.subplots(1, 2, figsize=(W, W*0.44), gridspec_kw=dict(width_ratios=[1, 1.05]))
     f.subplots_adjust(left=.085, right=.985, bottom=.21, top=.90, wspace=.34)
     REFM = 'current_value_cox'

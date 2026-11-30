@@ -4,7 +4,7 @@ Core computations for the censoring-impact analysis.
 The fitted models are held fixed. Only the outcome definition changes: a chosen share of the patients who left
 follow-up ("departed" patients) is reclassified as having died at the moment of departure, with follow-up time
 unchanged, and discrimination and calibration are recomputed. Everything here mirrors the analysis in
-Fang et al., "How much is the non-informative censoring assumption worth?", so that the published numbers are
+Fang et al., "How much does reported performance depend on the non-informative censoring assumption?", so that the published numbers are
 reproduced exactly from the same inputs.
 """
 from __future__ import annotations

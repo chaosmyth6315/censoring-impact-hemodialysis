@@ -1,0 +1,2 @@
+point,boot_median,ci_low,ci_high,n_boot,share_at_or_above_1_as_analyzed,share_never_crossing
+0.28081571786320947,0.27628829294976487,0.0,0.6997590986728123,1000,0.118,0.0

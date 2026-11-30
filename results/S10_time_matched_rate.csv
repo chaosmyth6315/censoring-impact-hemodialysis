@@ -1,0 +1,9 @@
+quantity,value
+departed_test_patients,72
+horizon_days_median,2192.0
+horizon_days_q1,1096.0
+horizon_days_q3,4018.0
+time_matched_rate,0.551955297443659
+time_matched_rate_pct_1dp,55.2
+patient_level_stayer_rate,0.6545454545454545
+patient_level_stayer_rate_pct_1dp,65.5

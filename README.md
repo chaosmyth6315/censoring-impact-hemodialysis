@@ -4,8 +4,8 @@
 
 Code and aggregate results for:
 
-> Fang YW, Huang YC, Wang JT, Tsai MH. How much is the non-informative censoring assumption worth? A fixed-model
-> sensitivity analysis of time-updated mortality prediction in hemodialysis. (Under review.)
+> Fang YW, Huang YC, Wang JT, Tsai MH. How much does reported performance depend on the non-informative censoring
+> assumption? A fixed-model sensitivity analysis of time-updated mortality prediction in hemodialysis. (Under review.)
 
 ## Contents
 
@@ -14,7 +14,7 @@ Code and aggregate results for:
 | `censoring_impact/` | A tool that runs the same analysis on your own data: hold fitted models fixed, reassign a share of patients who left follow-up as deaths at departure, and see how discrimination and calibration move. See `censoring_impact` usage below. |
 | `web/` | `censoring_impact.html`: the same tool as a single web page, online at <https://chaosmyth6315.github.io/censoring-impact-hemodialysis/web/censoring_impact.html> or downloaded and opened in a browser. Choose your CSV and run; nothing is uploaded, and the downloaded page works offline. |
 | `results/` | Aggregate result tables from which every number in the paper is computed (no patient-level data). |
-| `figures/` | `redraw_from_results.py` redraws Figures 2 and 3 from `results/` alone. |
+| `figures/` | `redraw_from_results.py` redraws Figures 2 and 3 from `results/` alone; `figure_s2_timing.py` draws the timing diagram of Figure S2 (no data needed). |
 | `analysis/` | The analysis scripts used for the paper. They read the locked model outputs, which contain patient-level data and are not distributed; set `LOCKED_DIR` and `RESULTS_DIR` to run them where the data are available. Comments are in Chinese. |
 | `tests/`, `examples/` | Unit tests of the tool, a check of the web version against the Python tool, and a synthetic example data set. |
 
@@ -54,12 +54,18 @@ The reproduction test needs the non-distributed data and is kept by the authors.
 | `results/S8_fixed_set_slope.csv` | Calibration slope on the landmarks evaluable in every scenario |
 | `results/S9_ipcw_calendar_check.csv` | Calibration slope with censoring weights from calendar-eligible development landmarks |
 | `results/Table_1_landmark_baseline.csv` | Table 1 (characteristics of development and test landmarks) |
-| `results/Table_S1_selection_rule.csv` | Supplementary Table S1 (pre-specified replacement rule) |
+| `results/Table_S1_selection_rule.csv` | Table S1 (pre-specified replacement rule) |
 | `results/Table_3_sensitivity.csv` | Table 3 panel B (differences in C, formatted) |
+| `results/S10_time_matched_rate.csv` | Time-matched alternative to the stayer rate: mean Kaplan–Meier probability of death among patients who remained, over each departed test patient's time from departure to the end of the data (55.2%) |
+| `results/S11_delayed_and_risk_dependent.csv` | Table S4: C, difference from current-value Cox and O:E (current-value Cox) with deaths 6 months, 1 year or 2 years after departure, and with deaths assigned by predicted risk (risk-weighted, highest 47, lowest 47); bootstrap intervals for the risk-weighted scenario |
+| `results/S12_one_landmark_per_patient.csv` | Table S5: C with one randomly chosen landmark per patient (200 draws) and paired bootstrap intervals |
+| `results/S13_oe_crossing_interval.csv` | Patient-clustered bootstrap interval for the share of departed patients at which O:E crosses 1 |
+| `results/S14_calibration_set_departures.csv` | The 3-year calibration set: landmarks and patients, those from departed patients, and landmarks censored before 3 years |
 
 Scenario names in the files: `primary` = analysis as conducted; `fraction_0.25` … `fraction_0.75` = that share of
 departed patients assumed to have died at departure; `matched_rate` = the stayer rate (65.5%); `route_informed`;
-`worst` = all departed patients assumed to have died. Models: current-value Cox (reference), trajectory Cox, random
+`worst` = all departed patients assumed to have died. Scenarios S1 to S9 are the seven main scenarios; S10 to S14 were added
+in the first revision (analysis scripts 23 to 27). Models: current-value Cox (reference), trajectory Cox, random
 survival forest, gradient-boosted survival.
 
 ## Data availability
